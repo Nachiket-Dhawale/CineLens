@@ -76,7 +76,15 @@ conda run -n movierec python -m src.cinelens.data
 conda run -n movierec python -m src.cinelens.export
 ```
 
-Then open `web/index.html` in a browser.
+Serve the static site over HTTP — browsers block `fetch()` from `file://` pages, so opening
+`web/index.html` directly will show a loading error:
+
+```powershell
+conda run -n movierec python -m http.server 8000 --directory web
+```
+
+Then open <http://localhost:8000> (or the deployed GitHub Pages URL), search a film, and try
+`?movie=Inception` for a shareable link.
 
 ---
 

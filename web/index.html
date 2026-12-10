@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>CineLens — Explainable Movie Recommendations</title>
+  <meta name="description" content="Content-based movie recommendations with reasons: TF-IDF + cosine similarity over genres, keywords, cast and director." />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="brand">
+      <span class="logo" aria-hidden="true">🎬</span>
+      <div>
+        <h1>CineLens</h1>
+        <p>Explainable movie recommendations — every result comes with its reason.</p>
+      </div>
+    </div>
+    <button id="themeToggle" class="theme-toggle" type="button" aria-label="Toggle light/dark theme">☀️ Light</button>
+  </header>
+
+  <main>
+    <section class="search-panel" aria-labelledby="searchHeading">
+      <h2 id="searchHeading">Find a film you like</h2>
+      <p class="hint">Start typing — suggestions appear as you go. Use ↑ ↓ and Enter, or click a result card to explore from there.</p>
+
+      <div class="search-box">
+        <label class="sr-only" for="movieSearch">Search for a movie</label>
+        <input id="movieSearch" type="search" autocomplete="off" spellcheck="false"
+               placeholder="e.g. Inception, Toy Story, The Godfather…" aria-autocomplete="list" aria-expanded="false" aria-controls="suggestions" />
+        <ul id="suggestions" class="suggestions" role="listbox" hidden></ul>
+      </div>
+
+      <div id="status" class="status" role="status" aria-live="polite">Loading catalogue…</div>
+
+      <div class="controls" aria-label="Re-ranking controls">
+        <label class="control">
+          <span>Similar ↔ Acclaimed <small id="qualityValue">quality 0%</small></span>
+          <input id="qualitySlider" type="range" min="0" max="100" value="0" step="1" />
+        </label>
+        <label class="control">
+          <span>Less diverse ↔ More diverse <small id="diversityValue">diversity 0%</small></span>
+          <input id="diversitySlider" type="range" min="0" max="100" value="0" step="1" />
+        </label>
+      </div>
+      <p class="hint small">Both sliders re-rank the exported top-20 neighbours in your browser — no server round-trip. Quality blends in the Bayesian weighted rating; diversity applies MMR so the list isn’t ten near-identical sequels.</p>
+    </section>
+
+    <section id="queryPanel" class="query-panel" hidden></section>
+
+    <section aria-labelledby="resultsHeading">
+      <h2 id="resultsHeading" class="results-heading" hidden>Recommendations</h2>
+      <div id="results" class="results-grid"></div>
+      <p id="emptyState" class="empty-state" hidden>
+        Nothing to show yet — pick a film above and its ten closest neighbours will appear here, each with the reason it was chosen.
+      </p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Content-based filtering (TF-IDF + cosine similarity) over the TMDB 5000 catalogue · Scores are comparable within one query, not across queries.</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
