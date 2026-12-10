@@ -1,0 +1,34 @@
+# CineLens — pinned to the versions actually installed in the
+# conda environment "movierec" (Python 3.11.18) on this machine.
+# Reinstall with:  conda run -n movierec pip install -r requirements.txt
+#
+# --- Core data handling -------------------------------------------------
+pandas==3.1.0
+numpy==2.4.6
+
+# --- Modeling: TF-IDF, cosine similarity, sparse matrices ---------------
+scikit-learn==1.9.1
+scipy==1.17.1
+
+# --- NLP preprocessing (tokenize, stopwords, PorterStemmer) -------------
+nltk==3.10.4
+
+# --- Fuzzy title search (typo tolerance: "Intersteller" -> Interstellar)
+rapidfuzz==3.14.7
+
+# --- Plots for EDA figures in reports/figures --------------------------
+matplotlib==3.11.2
+
+# --- Saving the fitted model to disk -----------------------------------
+joblib==1.6.0
+
+# --- Extra: FastAPI serving layer (optional, built near the end) --------
+fastapi==0.166.0
+uvicorn==0.56.0
+
+# --- Tests --------------------------------------------------------------
+pytest==9.2.0
+
+# --- OPTIONAL: needed only to save data/processed/movies.parquet -------
+# Not installed yet. Ask before installing, or we fall back to .csv.
+# pyarrow==21.0.0
