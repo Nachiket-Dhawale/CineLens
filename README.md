@@ -38,6 +38,21 @@ revenue, popularity, vote_average, vote_count, release_date...) and
 `tmdb_5000_credits.csv` has the cast and crew. They share the `id` column, so we merge them
 in Step 2.
 
+#### Verified file fingerprints
+
+Every number in this repo was computed from files matching these SHA-256 hashes. Run
+`Get-FileHash data/raw/tmdb_5000_movies.csv -Algorithm SHA256` to confirm yours match.
+
+| File | Size | SHA-256 |
+|---|---|---|
+| `tmdb_5000_movies.csv` | 5,698,602 bytes | `1E0584A8DD374120E4ED4F2B81F0D2BD0EB95A554708E4A350D00ED5C46D2825` |
+| `tmdb_5000_credits.csv` | 40,044,293 bytes | `9D0050599FF88D40366C4841204B1489862BCA346BFA46C20B05A65D14508435` |
+
+Verified shape: **4,803 movie rows × 20 columns**, **4,803 credit rows × 4 columns**, and the
+`id`/`movie_id` sets match exactly (4,803/4,803). Faster mirror used during development:
+`https://github.com/DishaBasu/MOVIE_LENS` — bit-identical to a second independent mirror,
+so the data is the authentic Kaggle export. Prefer the Kaggle link above when you can.
+
 ---
 
 ## 2. Environment

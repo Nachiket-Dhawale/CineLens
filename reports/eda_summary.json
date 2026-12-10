@@ -1,0 +1,41 @@
+{
+  "dataset": "TMDB 5000 Movie Dataset (Kaggle: tmdb/tmdb-movie-metadata)",
+  "n_movies": 4803,
+  "n_credits": 4803,
+  "n_columns_movies": 20,
+  "n_columns_credits": 4,
+  "duplicate_rows": 0,
+  "rows_missing_overview": 3,
+  "rows_missing_release_date": 1,
+  "rows_without_genre": 28,
+  "year_min": 1916,
+  "year_max": 2017,
+  "year_median": 2005,
+  "n_distinct_genres": 20,
+  "avg_genres_per_movie": 2.53,
+  "top_5_genres": {
+    "Drama": 2297,
+    "Comedy": 1722,
+    "Thriller": 1274,
+    "Action": 1154,
+    "Romance": 894
+  },
+  "english_share_pct": 93.8,
+  "popularity": {
+    "median": 12.92,
+    "mean": 21.49,
+    "max": 875.58,
+    "top_1pct_share_pct": 9.58
+  },
+  "vote_average_global_mean": 6.092,
+  "bayesian_m_threshold_p70": 581,
+  "runtime_median_min": 104.0,
+  "figures": [
+    "fig_genre_counts.png",
+    "fig_language.png",
+    "fig_popularity_longtail.png",
+    "fig_release_decade.png",
+    "fig_runtime.png",
+    "fig_vote_rating_trap.png"
+  ]
+}
