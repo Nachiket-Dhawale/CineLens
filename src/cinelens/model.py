@@ -400,7 +400,10 @@ class Recommendation:
 
     @property
     def label(self) -> str:
-        return f"{self.title} ({self.release_year})" if self.release_year else self.title
+        # pd.isna guards a manually built Recommendation carrying pd.NA.
+        if self.release_year is None or pd.isna(self.release_year):
+            return self.title
+        return f"{self.title} ({self.release_year})"
 
 
 @dataclass(frozen=True)
@@ -438,7 +441,13 @@ class Recommender:
         self.space = fit(self.soup)
 
         self.titles = self.movies["title"].fillna("").astype(str).to_list()
-        self.years = self.movies["release_year"].tolist()
+        # Normalise once to plain int|None. The processed table stores a missing
+        # year as pd.NA, whose boolean value is ambiguous ("if year:" raises
+        # TypeError) — one real film has no year, and label() must not crash on it.
+        self.years: list[int | None] = [
+            None if pd.isna(year) else int(year)
+            for year in self.movies["release_year"].tolist()
+        ]
         self.owner = token_field_map(self.cleaned)
 
         # Exact-title lookup. Normalising case and punctuation means the common

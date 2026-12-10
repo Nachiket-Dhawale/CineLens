@@ -144,8 +144,15 @@ def clean_identity(name: str) -> str:
 def clean_prose(text: str) -> str:
     """Clean free text: tokenize, drop stopwords and punctuation, stem, rejoin.
 
-    >>> clean_prose("A thief who steals secrets through dream-sharing.")
+    >>> clean_prose("A thief who steals secrets through dream sharing.")
     'thief steal secret dream share'
+
+    Known limitation, pinned by tests: a hyphenated compound such as
+    ``dream-sharing`` arrives from ``word_tokenize`` as ONE token, fails the
+    ``fullmatch`` word filter below, and is dropped wholesale rather than split
+    into ``dream`` + ``sharing``. Fixing that would change the vocabulary (and
+    every downstream similarity) built in Steps 5-8, so it is documented here
+    instead of silently "fixed" mid-project.
     """
     if not text:
         return ""
