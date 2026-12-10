@@ -1,0 +1,140 @@
+{
+  "generated_by": "src/cinelens/evaluate.py",
+  "proxy_warning": "TMDB has no user ratings, so these are proxy metrics computed from metadata overlap \u2014 not accuracy. Director/genre hit-rates are circular for variants that weight those fields heavily; read the ablation across all columns.",
+  "dataset": {
+    "n_movies": 4803,
+    "vocabulary_weighted": 32825,
+    "vocabulary_plain": 32825,
+    "vocabulary_genre_only": 20
+  },
+  "weights": {
+    "plain": {
+      "genres": 1,
+      "keywords": 1,
+      "cast": 1,
+      "director": 1,
+      "overview": 1
+    },
+    "weighted": {
+      "genres": 1,
+      "keywords": 2,
+      "cast": 2,
+      "director": 4,
+      "overview": 1
+    },
+    "step4_hypothesis": {
+      "genres": 3,
+      "keywords": 2,
+      "cast": 2,
+      "director": 2,
+      "overview": 1
+    },
+    "genre_only": {
+      "genres": 1,
+      "keywords": 0,
+      "cast": 0,
+      "director": 0,
+      "overview": 0
+    }
+  },
+  "variants": {
+    "plain": {
+      "n_queries": 4803,
+      "queries_with_recommendations": 4803,
+      "mean_recommendations": 10.0,
+      "genre_precision_at_10_any_shared": 0.764984,
+      "mean_genre_jaccard_at_10": 0.355837,
+      "director_hit_rate_at_10": 0.047517,
+      "cast_overlap_rate_at_10": 0.12771,
+      "mean_keyword_jaccard_at_10": 0.053384,
+      "mean_similarity_of_recommendations": 0.109485,
+      "coverage_at_10": 0.985218,
+      "coverage_count": 4732,
+      "mean_intra_list_diversity": 0.950266,
+      "mean_popularity_of_recommendations": 22.4313,
+      "popularity_ratio_vs_catalogue": 1.04369,
+      "top100_popularity_share": 0.024839
+    },
+    "weighted": {
+      "n_queries": 4803,
+      "queries_with_recommendations": 4803,
+      "mean_recommendations": 10.0,
+      "genre_precision_at_10_any_shared": 0.763455,
+      "mean_genre_jaccard_at_10": 0.340925,
+      "director_hit_rate_at_10": 0.288435,
+      "cast_overlap_rate_at_10": 0.305567,
+      "mean_keyword_jaccard_at_10": 0.059454,
+      "mean_similarity_of_recommendations": 0.12431,
+      "coverage_at_10": 0.98147,
+      "coverage_count": 4714,
+      "mean_intra_list_diversity": 0.94063,
+      "mean_popularity_of_recommendations": 25.3636,
+      "popularity_ratio_vs_catalogue": 1.180127,
+      "top100_popularity_share": 0.028649
+    },
+    "step4_hypothesis": {
+      "n_queries": 4803,
+      "queries_with_recommendations": 4803,
+      "mean_recommendations": 10.0,
+      "genre_precision_at_10_any_shared": 0.899246,
+      "mean_genre_jaccard_at_10": 0.484054,
+      "director_hit_rate_at_10": 0.098848,
+      "cast_overlap_rate_at_10": 0.325462,
+      "mean_keyword_jaccard_at_10": 0.073577,
+      "mean_similarity_of_recommendations": 0.122037,
+      "coverage_at_10": 0.977306,
+      "coverage_count": 4694,
+      "mean_intra_list_diversity": 0.934818,
+      "mean_popularity_of_recommendations": 23.3617,
+      "popularity_ratio_vs_catalogue": 1.086981,
+      "top100_popularity_share": 0.026817
+    },
+    "genre_only": {
+      "n_queries": 4803,
+      "queries_with_recommendations": 4775,
+      "mean_recommendations": 10.0,
+      "genre_precision_at_10_any_shared": 1.0,
+      "mean_genre_jaccard_at_10": 0.941332,
+      "director_hit_rate_at_10": 0.005463,
+      "cast_overlap_rate_at_10": 0.019566,
+      "mean_keyword_jaccard_at_10": 0.01265,
+      "mean_similarity_of_recommendations": 0.979093,
+      "coverage_at_10": 0.7335,
+      "coverage_count": 3523,
+      "mean_intra_list_diversity": 0.024797,
+      "mean_popularity_of_recommendations": 20.7232,
+      "popularity_ratio_vs_catalogue": 0.964213,
+      "top100_popularity_share": 0.02245
+    }
+  },
+  "mmr_exact_weighted_model": {
+    "before": {
+      "mean_relevance": 0.12431,
+      "mean_diversity": 0.94063,
+      "n_queries": 4803
+    },
+    "after": {
+      "0.3": {
+        "mean_relevance": 0.123965,
+        "mean_diversity": 0.944502
+      },
+      "0.5": {
+        "mean_relevance": 0.122761,
+        "mean_diversity": 0.949418
+      },
+      "0.7": {
+        "mean_relevance": 0.115081,
+        "mean_diversity": 0.962325
+      }
+    }
+  },
+  "latency": {
+    "sample_size": 300,
+    "seed": 42,
+    "median_ms": 8.857,
+    "p95_ms": 12.156,
+    "mean_ms": 8.538,
+    "method": "Recommender.recommend(title, k=10, explain=True), warmup excluded"
+  },
+  "elapsed_s": 128.9
+}
