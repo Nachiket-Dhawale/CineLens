@@ -208,3 +208,92 @@ def vocabulary(tokens: pd.Series) -> set[str]:
     for value in tokens:
         seen.update(value.split() if isinstance(value, str) else value)
     return seen
+
+
+# ---------------------------------------------------------------------------
+# Assembling the "soup"
+# ---------------------------------------------------------------------------
+#: Fields combined into the soup, in concatenation order.
+SOUP_FIELDS = ("genres", "keywords", "cast", "director", "overview")
+
+#: Every field counts once — the "plain" soup. This is the honest baseline.
+PLAIN_WEIGHTS: dict[str, int] = {field: 1 for field in SOUP_FIELDS}
+
+#: Starting hypothesis for the weighted soup. **Not** a claim of optimality — these are
+#: the numbers the ablation study in the standout features will test and tune.
+#:
+#: Reasoning: genres are broad but reliable; keywords are specific and hand-curated; cast
+#: and director are strong evidence but sparse (one or two tokens). The overview is long
+#: and noisy, so by token count alone it would dominate the vector, and weighting keeps it
+#: in proportion.
+DEFAULT_WEIGHTS: dict[str, int] = {
+    "genres": 3,
+    "keywords": 2,
+    "cast": 2,
+    "director": 2,
+    "overview": 1,
+}
+
+
+def _as_tokens(value: object) -> list[str]:
+    """Accept either a token string (overview) or a list of tokens (tag fields)."""
+    if isinstance(value, str):
+        return value.split()
+    return list(value)  # type: ignore[arg-type]
+
+
+def build_soup(
+    cleaned: pd.DataFrame,
+    weights: dict[str, int] | None = None,
+) -> pd.Series:
+    """Concatenate the cleaned fields into one bag-of-words string per movie.
+
+    Parameters
+    ----------
+    cleaned:
+        Output of :func:`clean_frame`.
+    weights:
+        Multiplier per field. Omitted -> :data:`PLAIN_WEIGHTS` (everything counts once).
+
+    Notes
+    -----
+    Weighting is implemented as **term repetition**: a field with weight 3 contributes its
+    tokens three times, which raises their term frequency. That is the only way to express
+    weight inside a single bag-of-words string, and it is why the weights must be integers.
+
+    Fractional weights need a separate TF-IDF matrix per field, scaled and hstacked. That
+    is the ablation upgrade, not something a single concatenated string can express.
+    """
+    requested = dict(weights) if weights is not None else dict(PLAIN_WEIGHTS)
+
+    unknown = set(requested) - set(SOUP_FIELDS)
+    if unknown:
+        raise KeyError(f"unknown soup field(s): {sorted(unknown)}")
+    missing = [field for field in SOUP_FIELDS if field not in cleaned.columns]
+    if missing:
+        raise KeyError(f"cleaned frame is missing: {missing}")
+
+    invalid = {
+        field: requested.get(field, 1)
+        for field in SOUP_FIELDS
+        if not isinstance(requested.get(field, 1), int) or requested.get(field, 1) < 1
+    }
+    if invalid:
+        raise ValueError(f"weights must be integers >= 1, got {invalid}")
+
+    blocks = [
+        cleaned[field].map(lambda v, w=requested.get(field, 1): " ".join(_as_tokens(v) * w))
+        for field in SOUP_FIELDS
+    ]
+
+    soup = blocks[0]
+    for block in blocks[1:]:
+        soup = soup.str.strip() + " " + block
+    # Empty fields leave double spaces, which would create empty tokens.
+    return soup.str.replace(r"\s+", " ", regex=True).str.strip()
+
+
+def soup_token_counts(soup: pd.Series) -> pd.Series:
+    """Number of tokens per movie in a soup."""
+    return soup.str.split().str.len()
+
