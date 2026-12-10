@@ -72,7 +72,7 @@ conda run -n movierec pip install -r requirements.txt
 # 1. build the cleaned table -> data/processed/movies.csv
 conda run -n movierec python -m src.cinelens.data
 
-# 2. later steps will add the model + export
+# 2. precompute top-20 neighbours + export web/data/*.json (takes ~2 minutes)
 conda run -n movierec python -m src.cinelens.export
 ```
 
