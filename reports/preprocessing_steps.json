@@ -1,0 +1,51 @@
+[
+  {
+    "step": "load raw tmdb_5000_movies.csv",
+    "rows_before": 4803,
+    "rows_after": 4803,
+    "rows_removed": 0,
+    "note": "raw rows"
+  },
+  {
+    "step": "merge movies + credits on id",
+    "rows_before": 4803,
+    "rows_after": 4803,
+    "rows_removed": 0,
+    "note": "credits has 4,803 rows; ids match 1:1, so no row is gained or lost"
+  },
+  {
+    "step": "drop rows with a missing/blank title",
+    "rows_before": 4803,
+    "rows_after": 4803,
+    "rows_removed": 0,
+    "note": "title is the lookup key, an empty one is unusable"
+  },
+  {
+    "step": "drop duplicate ids (keep first)",
+    "rows_before": 4803,
+    "rows_after": 4803,
+    "rows_removed": 0,
+    "note": "one row per TMDB id"
+  },
+  {
+    "step": "drop duplicate (title + release_year)",
+    "rows_before": 4803,
+    "rows_after": 4803,
+    "rows_removed": 0,
+    "note": "kept 6 rows sharing a title with a different year (remakes / different films)"
+  },
+  {
+    "step": "drop rows with no usable text at all",
+    "rows_before": 4803,
+    "rows_after": 4803,
+    "rows_removed": 0,
+    "note": "a movie with empty everything can never be recommended"
+  },
+  {
+    "step": "fields filled in place (no rows removed)",
+    "rows_before": 4803,
+    "rows_after": 4803,
+    "rows_removed": 0,
+    "note": "overview missing -> '' (3); release_date missing (1); no genres 28, no keywords 412, no cast 43, no director 30"
+  }
+]
