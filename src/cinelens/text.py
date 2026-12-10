@@ -219,18 +219,33 @@ SOUP_FIELDS = ("genres", "keywords", "cast", "director", "overview")
 #: Every field counts once — the "plain" soup. This is the honest baseline.
 PLAIN_WEIGHTS: dict[str, int] = {field: 1 for field in SOUP_FIELDS}
 
-#: Starting hypothesis for the weighted soup. **Not** a claim of optimality — these are
-#: the numbers the ablation study in the standout features will test and tune.
+#: Weights for the weighted soup.
 #:
-#: Reasoning: genres are broad but reliable; keywords are specific and hand-curated; cast
-#: and director are strong evidence but sparse (one or two tokens). The overview is long
-#: and noisy, so by token count alone it would dominate the vector, and weighting keeps it
-#: in proportion.
+#: **These were revised in Step 5 after measuring them.** The original Step 4 guess was
+#: ``{genres: 3, keywords: 2, cast: 2, director: 2, overview: 1}`` and it was wrong in two
+#: ways that only became visible once the vectors existed:
+#:
+#: 1. ``genres: 3`` was actively harmful. Every pair of films shares a genre or two, so
+#:    genre overlap became a *floor* under every similarity score and swamped the real
+#:    signal: 60-100% of the score for most top-10 neighbours, and matches like a parody
+#:    film ranking next to *Inception* purely on shared Action/Adventure. Genre overlap is
+#:    necessary but nowhere near sufficient, so it now contributes ~0.6% of the vector.
+#:
+#: 2. ``director: 2`` made the strongest single signal invisible. A movie has one director
+#:    token and ~7.5 keyword tokens; since a field's contribution to the L2-normalised
+#:    vector grows with token count, the director needed roughly
+#:    ``2 * sqrt(7.52 / 1.08) ~= 5`` times the keyword weight just to be visible. At weight
+#:    2, *Inception* returned no Christopher Nolan films at all. At 4 it accounts for ~21%
+#:    of the vector and returns six.
+#:
+#: The remaining values are still reasoned guesses. A proper ablation over the whole
+#: catalogue (genre-overlap precision@10) is the evaluation step's job, not five
+#: hand-picked films.
 DEFAULT_WEIGHTS: dict[str, int] = {
-    "genres": 3,
+    "genres": 1,
     "keywords": 2,
     "cast": 2,
-    "director": 2,
+    "director": 4,
     "overview": 1,
 }
 
@@ -296,4 +311,24 @@ def build_soup(
 def soup_token_counts(soup: pd.Series) -> pd.Series:
     """Number of tokens per movie in a soup."""
     return soup.str.split().str.len()
+
+
+def token_field_map(cleaned: pd.DataFrame) -> dict[str, str]:
+    """Map every token in the vocabulary to the field that introduced it.
+
+    When a token appears in more than one field, the first field in
+    :data:`SOUP_FIELDS` order wins. That is an arbitrary but *stable* choice, and
+    it is only used for reporting — which field a similarity score came from.
+
+    Used to answer "why is this recommended?" without recomputing anything: the
+    score is a sum of per-token products, so grouping those products by owner
+    field turns one number into an explanation.
+    """
+    owner: dict[str, str] = {}
+    for field in SOUP_FIELDS:
+        for value in cleaned[field]:
+            tokens = value.split() if isinstance(value, str) else value
+            for token in tokens:
+                owner.setdefault(token, field)
+    return owner
 
