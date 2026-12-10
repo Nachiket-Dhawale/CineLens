@@ -89,8 +89,13 @@ def normalize(text: object) -> list[str]:
     return _WORD_RE.findall(str(text).lower())
 
 
+@lru_cache(maxsize=200_000)
 def stem(word: str) -> str:
-    """Porter-stem a single word: running -> run, addicted -> addict."""
+    """Porter-stem a single word: running -> run, addicted -> addict.
+
+    Cached because the same overview words recur across thousands of films;
+    stemming is the slowest part of cleaning.
+    """
     return _STEMMER.stem(word)
 
 
